@@ -1,20 +1,27 @@
 # Recurring Failure Documentation & Root-Cause Analysis
-**Recurring Failure Documentation & Root-Cause Analysis** · Classification: Commercial platform
 
-> Project overview document (specifications and technologies) — source code is not included.
+A Django app that logs failures (category, origin, severity, root cause) and detects recurrence: failures that share the same origin and root cause are grouped and counted on the dashboard.
 
-## Project Overview
-A program that not only records failures but detects their recurrence, origin, and pattern; suitable for industrial and service companies.
+## What is built
+- Failure log with categories, origins, severity levels and a resolved flag
+- Preventive actions linked to each failure (owner, due date, done)
+- Recurrence detection by origin + root cause
+- Dashboard with totals, a monthly trend line and a by-category chart (Chart.js)
+- JSON endpoint `/api/stats/` and health check `/health/`
+- Django admin at `/admin/` for data entry
+- Sample records are loaded on first start so the dashboard has data
 
-## Key Points
-- Logging failures with categories, origins, and severity levels
-- Analysis of recurrence and root-cause patterns
-- Trend dashboards and tracking of preventive actions
+## Run
+```
+cd backend
+pip install -r requirements.txt
+python manage.py migrate && python manage.py seed_data
+python manage.py runserver
+```
+Or with Docker: `docker compose up --build` (PostgreSQL included).
 
-## Role
-Business platforms developer: requirements analysis and building the system, admin panel, database, and reports.
+Set `DATABASE_URL`, `SECRET_KEY` and `DJANGO_SUPERUSER_PASSWORD` as environment variables on a host.
 
-## Technologies Used
-Django, PostgreSQL, Chart.js, Celery, Redis, Docker
-
-Details in [TECHSTACK.md](./TECHSTACK.md).
+## Stack
+Django, PostgreSQL, Chart.js, Docker, Gunicorn, WhiteNoise.
+Celery and Redis are not part of this version.

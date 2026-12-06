@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failure Log & Root-Cause Analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>body{font-family:system-ui;margin:0;background:#f4f6fa;color:#1c2333}header{background:#1c2f55;color:#fff;padding:16px 24px;display:flex;justify-content:space-between}
+main{padding:24px;max-width:1100px;margin:auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.c{background:#fff;padding:16px;border-radius:10px}.c b{font-size:28px;display:block}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.p{background:#fff;padding:16px;border-radius:10px;margin-top:12px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #e5e8ef;text-align:left;font-size:14px}a{color:#9fc3ff}@media(max-width:700px){.g,.cards{grid-template-columns:1fr}}</style></head><body>
+<header><b>Failure Log &amp; Root-Cause Analysis</b><a href="/admin/">Admin</a></header><main>
+<div class="cards"><div class="c"><b>{{ total }}</b>Logged failures</div><div class="c"><b>{{ open }}</b>Open</div><div class="c"><b>{{ pending_actions }}</b>Pending preventive actions</div></div>
+<div class="g"><div class="p"><canvas id="m"></canvas></div><div class="p"><canvas id="c"></canvas></div></div>
+<div class="p"><h3>Recurring root causes</h3><table><tr><th>Origin</th><th>Root cause</th><th>Times</th></tr>
+{% for r in recurring %}<tr><td>{{ r.origin__name }}</td><td>{{ r.root_cause }}</td><td>{{ r.n }}</td></tr>{% empty %}<tr><td colspan=3>No recurrence found.</td></tr>{% endfor %}</table></div>
+<div class="p"><h3>Latest failures</h3><table><tr><th>Title</th><th>Category</th><th>Origin</th><th>Severity</th><th>Date</th></tr>
+{% for f in failures %}<tr><td>{{ f.title }}</td><td>{{ f.category }}</td><td>{{ f.origin }}</td><td>{{ f.get_severity_display }}</td><td>{{ f.occurred_at|date:"Y-m-d" }}</td></tr>{% endfor %}</table></div></main>
+<script>fetch('/api/stats/').then(r=>r.json()).then(d=>{
+new Chart(m,{type:'line',data:{labels:d.monthly.map(x=>x.m),datasets:[{label:'Failures per month',data:d.monthly.map(x=>x.n),borderColor:'#1c2f55'}]}});
+new Chart(c,{type:'bar',data:{labels:d.by_category.map(x=>x.category__name),datasets:[{label:'By category',data:d.by_category.map(x=>x.n),backgroundColor:'#3b6fd4'}]}});});</script></body></html>
