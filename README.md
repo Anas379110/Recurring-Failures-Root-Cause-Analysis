@@ -11,6 +11,8 @@ A Django app that logs failures (category, origin, severity, root cause) and det
 - Django admin at `/admin/` for data entry
 - Sample records are loaded on first start so the dashboard has data
 
+Live: https://recurring-failures-rca.onrender.com/
+
 ## Run
 ```
 cd backend
